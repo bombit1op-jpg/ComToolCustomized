@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.md text eol=lf
+*.MD text eol=lf
+*.patch text eol=lf

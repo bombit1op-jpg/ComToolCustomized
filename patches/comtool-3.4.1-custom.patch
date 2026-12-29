@@ -1,0 +1,328 @@
+--- a/COMTool/main2.py
++++ b/COMTool/main2.py
+@@ -223,9 +223,9 @@
+ 
+     def setTabIcon(self, status:ConnectionStatus, i:int):
+         if status == ConnectionStatus.CONNECTED:
+-            self.tabWidget.setTabIcon(i, qta.icon("fa.circle", color="#4caf50"))
++            self.tabWidget.setTabIcon(i, qta.icon("fa5s.circle", color="#4caf50"))
+         elif status == ConnectionStatus.LOSE:
+-            self.tabWidget.setTabIcon(i, qta.icon("fa.circle", color="orange"))
++            self.tabWidget.setTabIcon(i, qta.icon("fa5s.circle", color="orange"))
+         else:
+             self.tabWidget.setTabIcon(i, QIcon())
+ 
+@@ -328,7 +328,7 @@
+         self.aboutButton.setObjectName("menuItem3")
+         self.functionalButton.setObjectName("menuItem4")
+         # plugins slector
+-        self.pluginsSelector = ButtonCombbox(icon="fa.plus", btnClass="smallBtn2")
++        self.pluginsSelector = ButtonCombbox(icon="fa5s.plus", btnClass="smallBtn2")
+         self.pluginsSelector.addItem(self.loadPluginStr)
+         self.pluginsSelector.activated.connect(self.onPluginSelectorChanged)
+ 
+--- a/COMTool/plugins/dbg.py
++++ b/COMTool/plugins/dbg.py
+@@ -119,7 +119,7 @@
+         self.clearReceiveButtion = QPushButton("")
+         utils_ui.setButtonIcon(self.clearReceiveButtion, "mdi6.broom")
+         self.sendButton = QPushButton("")
+-        utils_ui.setButtonIcon(self.sendButton, "fa.send")
++        utils_ui.setButtonIcon(self.sendButton, "fa5s.paper-plane")
+         self.sendHistory = ComboBox()
+         sendWidget = QWidget()
+         sendAreaWidgetsLayout = QHBoxLayout()
+@@ -266,7 +266,7 @@
+         self.fontSizeLayout.addWidget(self.fontSizeLabel)
+         self.fontSizeLayout.addWidget(self.fontSizeInput)
+         self.addButton = QPushButton("")
+-        utils_ui.setButtonIcon(self.addButton, "fa.plus")
++        utils_ui.setButtonIcon(self.addButton, "fa5s.plus")
+         self.fileSendGroupBox = QGroupBox(_("Send File"))
+         fileSendGridLayout = QGridLayout()
+         fileSendGridLayout.addWidget(self.filePathWidget, 0, 0, 1, 1)
+@@ -570,14 +570,14 @@
+         item.setLayout(layout)
+         cmd = QLineEdit(text)
+         send = QPushButton("")
+-        utils_ui.setButtonIcon(send, "fa.send")
++        utils_ui.setButtonIcon(send, "fa5s.paper-plane")
+         cmd.setToolTip(text)
+         send.setToolTip(text)
+         cmd.textChanged.connect(lambda: self.onCustomItemChange(self.customSendItemsLayout.indexOf(item), cmd, send))
+         send.setProperty("class", "smallBtn")
+         send.clicked.connect(lambda: self.sendCustomItem(self.config["customSendItems"][self.customSendItemsLayout.indexOf(item)]))
+         delete = QPushButton("")
+-        utils_ui.setButtonIcon(delete, "fa.close")
++        utils_ui.setButtonIcon(delete, "fa5s.times")
+         delete.setProperty("class", "deleteBtn")
+         layout.addWidget(cmd)
+         layout.addWidget(send)
+--- a/COMTool/plugins/graph_widgets.py
++++ b/COMTool/plugins/graph_widgets.py
+@@ -313,7 +313,7 @@
+ class Graph_Button(Graph_Widget_Base):
+     class Button(QWidget):
+         def __init__(self, rmCallback, addCallback, clickCallback, changeCallback,
+-                     value=("", "hello", "hello", "fa.circle", [])):
++                     value=("", "hello", "hello", "fa5s.circle", [])):
+             super().__init__()
+             if not value[0]:
+                 self.id = str(int(time.time() * 1000))
+@@ -338,9 +338,9 @@
+             self.addBtn.setProperty("class", "smallBtn3")
+             self.rmBtn.setProperty("class", "smallBtn3")
+             self.editBtn.setProperty("class", "smallBtn3")
+-            utils_ui.setButtonIcon(self.addBtn, "fa.plus")
+-            utils_ui.setButtonIcon(self.rmBtn, "fa.minus")
+-            utils_ui.setButtonIcon(self.editBtn, "fa.edit")
++            utils_ui.setButtonIcon(self.addBtn, "fa5s.plus")
++            utils_ui.setButtonIcon(self.rmBtn, "fa5s.minus")
++            utils_ui.setButtonIcon(self.editBtn, "fa5s.edit")
+             if self.icon:
+                 utils_ui.setButtonIcon(self.button, self.icon)
+             if self.shortcut:
+--- a/COMTool/plugins/protocol.py
++++ b/COMTool/plugins/protocol.py
+@@ -96,7 +96,7 @@
+                 },{
+                     "text": "\\x01\\x01\\x01\\x01\\x01\\x01",
+                     "remark": "ok",
+-                    "icon": "fa.circle-o",
++                    "icon": "fa5s.circle",
+                     "shortcut": [[16777220, "Return"]]
+                 },{
+                     "text": "\\x01\\x02\\x02\\x02\\x02\\x01",
+@@ -158,7 +158,7 @@
+         clearModeWidget.setLayout(layoutClearMode)
+         utils_ui.setButtonIcon(self.clearBtn, "mdi6.broom")
+         self.addButton = QPushButton("")
+-        utils_ui.setButtonIcon(self.addButton, "fa.plus")
++        utils_ui.setButtonIcon(self.addButton, "fa5s.plus")
+         self.customSendScroll = QScrollArea()
+         self.customSendScroll.setMinimumHeight(parameters.customSendItemHeight + 20)
+         self.customSendScroll.setWidgetResizable(True)
+@@ -391,7 +391,7 @@
+         else:
+             send = QPushButton("")
+         if (not "icon" in item) or not item["icon"]:
+-            item["icon"] = "fa.send"
++            item["icon"] = "fa5s.paper-plane"
+         if not "shortcut" in item:
+             item["shortcut"] = []
+         utils_ui.setButtonIcon(send, item["icon"])
+@@ -407,7 +407,7 @@
+             self.sendCustomItem(self.config["customSendItems"][idx])
+         send.clicked.connect(lambda: sendCustomData(self.customSendItemsLayout.indexOf(itemWidget)))
+         delete = QPushButton("")
+-        utils_ui.setButtonIcon(delete, "fa.close")
++        utils_ui.setButtonIcon(delete, "fa5s.times")
+         delete.setProperty("class", "deleteBtn")
+         layout.addWidget(cmd)
+         layout.addWidget(send)
+--- a/COMTool/plugins/terminal.py
++++ b/COMTool/plugins/terminal.py
+@@ -33,6 +33,9 @@
+ class Terminal_Backend:
+     def __init__(self) -> None:
+         self.screen = pyte.HistoryScreen(60, 20, history=9999, ratio = 0.05)
++        # Keep screen.buffer as the live screen so mouse row numbers never shift after wheel/scrollbar paging
++        self.screen.prev_page = lambda *args, **kwargs: None
++        self.screen.next_page = lambda *args, **kwargs: None
+         self.screen.set_mode(pyte.modes.LNM)
+         self.stream = pyte.ByteStream(self.screen)
+ 
+@@ -132,6 +135,7 @@
+         # selection
+         self.selectionStart = None
+         self.lastSelection = None
++        self.mouseButton = None
+         self.selectScroll = {     # for speed up scroll when select
+             "speed": 0.1,
+             "start_speed": 0.1,     # 0.5s
+@@ -145,29 +149,57 @@
+         font.setPixelSize(self.font_p_size)
+         return font
+ 
++    def _resolve_color(self, color_name, keyword=None):
++        if keyword:
++            c = self.theme.get(keyword)
++            if c:
++                return c
++        if not color_name or color_name == "default":
++            return None
++        colors = self.theme["colors"]
++        c = colors.get(color_name)
++        if c:
++            return c
++        bright = {
++            "brightblack": "#808080", "brightred": "#ff6b6b", "brightgreen": "#69db7c",
++            "brightbrown": "#ffe066", "brightyellow": "#ffe066", "brightblue": "#74c0fc",
++            "brightmagenta": "#f783ac", "brightcyan": "#66d9e8", "brightwhite": "#ffffff",
++            "brown": "#a1887f",
++        }
++        if color_name in bright:
++            col = QColor(bright[color_name]); colors[color_name] = col; return col
++        if isinstance(color_name, str):
++            s = color_name.lstrip("#")
++            if len(s) == 6:
++                try:
++                    int(s, 16)
++                    col = QColor("#" + s); colors[color_name] = col; return col
++                except Exception:
++                    pass
++        return None
++
+     def get_pen(self, color_name="white", keyword = None):
+-        pen = self.pens.get(color_name)
++        key = ("p", keyword, color_name)
++        pen = self.pens.get(key)
+         if not pen:
+-            if keyword:
+-                color = self.theme.get(keyword)
+-            else:
+-                color = self.theme["colors"].get(color_name)
++            color = self._resolve_color(color_name, keyword)
+             if not color:
+                 pen = self.default_pen
+             else:
+                 pen = QPen(color)
+-            self.pens[color_name] = pen
++            self.pens[key] = pen
+         return pen
+ 
+     def get_brush(self, color_name):
+-        brush = self.brushes.get(color_name)
++        key = ("b", color_name)
++        brush = self.brushes.get(key)
+         if not brush:
+-            color = self.theme["colors"].get(color_name)
++            color = self._resolve_color(color_name)
+             if not color:
+                 brush = self.default_brush
+             else:
+                 brush = QBrush(color)
+-            self.brushes[color_name] = brush
++            self.brushes[key] = brush
+         return brush
+ 
+     def _pixel2pos(self, x, y):
+@@ -248,6 +280,7 @@
+         painter.drawText(rect, align, text)
+ 
+     def paint_cursor(self, painter, screen):
++        return  # cursor hidden
+         align = Qt.AlignTop | Qt.AlignLeft
+         cursor = screen.cursor
+         self.cursor_x = cursor.x
+@@ -271,20 +304,30 @@
+             if x < len(line):
+                 char = line[x]
+             cursor_x_pixel_width = self.fm.width(text)
+-        bcol = self.theme["cursor"]
+-        brush = QBrush(bcol)
+-
++        bcol = QColor(self.theme["cursor"])
++        bcol.setAlpha(90)
+         rect = QRect(cursor_x_pixel_width, self.cursor_y * self._char_height,
+                     self._char_width, self._char_height)
+-        painter.setPen(Qt.NoPen)
+-        painter.setBrush(brush)
++        painter.fillRect(rect, QBrush(bcol))
++        painter.setPen(QPen(self.theme["cursor"]))
++        painter.setBrush(Qt.NoBrush)
+         painter.drawRect(rect)
+         if char:
+-            painter.setPen(self.get_pen(keyword="bg"))
++            painter.setPen(self.get_pen("white"))
+             painter.drawText(rect, align, char)
+ 
+     def wheelEvent(self, event: QWheelEvent):
+         try:
++            if self._mouse_reporting_enabled():
++                y = event.angleDelta().y()
++                if y != 0:
++                    btn = 64 if y > 0 else 65
++                    col, row = self._mouse_sgr_coords(event)
++                    steps = max(1, min(8, abs(y) // 120))
++                    for _ in range(steps):
++                        self._send_mouse_event(btn, col, row, True)
++                event.accept()
++                return
+             y = event.angleDelta().y()
+             if y > 0:
+                 self.backend.screen.prev_page()
+@@ -496,7 +539,44 @@
+                     break
+         return content
+ 
++    def _mouse_reporting_enabled(self, drag_only=False):
++        try:
++            mode = self.backend.screen.mode
++        except Exception:
++            return False
++        if (1002 << 5) in mode or (1003 << 5) in mode:
++            return True
++        if drag_only:
++            return False
++        return (1000 << 5) in mode
++
++    def _mouse_sgr_coords(self, e):
++        cw = self._char_width if self._char_width > 0 else 1
++        ch = self._char_height if self._char_height > 0 else 1
++        col = int(e.x() // cw) + 1
++        row = int(e.y() // ch) + 1
++        if col < 1:
++            col = 1
++        elif col > self._columns:
++            col = self._columns
++        if row < 1:
++            row = 1
++        elif row > self._rows:
++            row = self._rows
++        return col, row
++
++    def _send_mouse_event(self, btn, col, row, press=True):
++        suffix = "M" if press else "m"
++        self.send(f"\x1b[<{btn};{col};{row}{suffix}".encode("ascii"))
++
+     def mousePressEvent(self, e):
++        if self._mouse_reporting_enabled():
++            self.setFocus()
++            btn = 0 if e.button() == Qt.LeftButton else (1 if e.button() == Qt.MiddleButton else 2)
++            self.mouseButton = e.button()
++            col, row = self._mouse_sgr_coords(e)
++            self._send_mouse_event(btn, col, row, True)
++            return
+         self.mouseButton = e.button()
+         x = e.x(); y = e.y()
+         col, row, scroll = self._pos_pix2colrow(x, y)
+@@ -523,6 +603,15 @@
+         return item
+ 
+     def mouseMoveEvent(self, e):
++        if self._mouse_reporting_enabled(drag_only=True):
++            if self.mouseButton is None:
++                return
++            btn = 0 if self.mouseButton == Qt.LeftButton else (1 if self.mouseButton == Qt.MiddleButton else 2)
++            col, row = self._mouse_sgr_coords(e)
++            self._send_mouse_event(32 + btn, col, row, True)
++            return
++        if self._mouse_reporting_enabled():
++            return
+         if self.mouseButton != Qt.LeftButton: # e.button() not work here, so use variable
+             return
+         self.updatePixmapLock.acquire()
+@@ -582,6 +671,12 @@
+         self.update()
+ 
+     def mouseReleaseEvent(self, e):
++        if self._mouse_reporting_enabled():
++            btn = 0 if e.button() == Qt.LeftButton else (1 if e.button() == Qt.MiddleButton else 2)
++            col, row = self._mouse_sgr_coords(e)
++            self._send_mouse_event(btn, col, row, False)
++            self.mouseButton = None
++            return
+         self.mouseButton = None
+ 
+     def _get_line(self, row):
